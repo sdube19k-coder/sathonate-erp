@@ -12,7 +12,7 @@ func TestEndToEnd(t *testing.T) {
 	if os.Getenv("ERP_E2E") != "1" {
 		t.Skip("requires built dist and Edge")
 	}
-	for _, group := range []string{"people", "sales", "stock", "finance", "access", "world"} {
+	for _, group := range []string{"people", "sales", "stock", "finance", "access", "world", "planning"} {
 		t.Run(group, func(t *testing.T) {
 			dir := t.TempDir()
 			path := filepath.Join(dir, "isolated.db")

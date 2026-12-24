@@ -26,7 +26,7 @@ func routesAt(a *App, host string) http.Handler {
 	})
 	mux.Handle("GET /", http.FileServer(http.Dir("dist")))
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("X-Sathonate-Release", "India-local-6")
+		w.Header().Set("X-Sathonate-Release", "India-local-7")
 		w.Header().Set("Cache-Control", "no-store")
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		w.Header().Set("Referrer-Policy", "no-referrer")

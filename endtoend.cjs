@@ -397,6 +397,22 @@ async function sales() {
   );
   await nav("Work");
   await see("Welcome call");
+  await p.getByText("Project dependencies", { exact: true }).click();
+  const req = p.waitForResponse((r) => r.url() === url + "/api");
+  await p
+    .getByLabel("Prerequisite for Welcome call")
+    .selectOption({ label: "Confirm scope and schedule kickoff" });
+  assert.equal((await req).status(), 200);
+  await reload();
+  await nav("Work");
+  await p.getByText("Project dependencies", { exact: true }).click();
+  assert.equal(
+    await p
+      .getByLabel("Prerequisite for Welcome call")
+      .locator("option:checked")
+      .innerText(),
+    "Confirm scope and schedule kickoff",
+  );
   await portal();
   await nav("Invoices");
   await click("Create invoice");
@@ -803,6 +819,44 @@ async function world() {
   await click("Payslip");
   await see("USD 2525.00", dialog());
 }
+async function planning() {
+  const admin = p;
+  await staff("Sales");
+  await nav("Access");
+  async function expand(name) {
+    const summary = p.locator("summary").filter({ hasText: name }).first();
+    await summary.click();
+    return summary.locator("..");
+  }
+  let box = await expand("Monthly sales targets");
+  await fields({ Email: employee, Amount: 10000 }, box);
+  await submit("Save target", box);
+  await nav("Employee hub");
+  box = await expand("Onboarding and exit");
+  await fields({ Email: employee, Name: "Read handbook" }, box);
+  await submit("Assign checklist task", box);
+  await login(employee);
+  await expand("My calendar");
+  await see("Read handbook");
+  await submit("Save calendar month");
+  await nav("Employee hub");
+  await expand("Onboarding and exit");
+  await submit("Complete task");
+  await deal();
+  box = await expand("Account contacts");
+  await fields({ Name: "Pat", Email: "pat@example.org" }, box);
+  await submit("Add contact", box);
+  await submit("Mark do not contact");
+  await see("Do not contact");
+  await nav("Forecast");
+  await see("Quota by expected close month");
+  p = admin;
+  await reload();
+  await nav("Employee hub");
+  await expand("Onboarding and exit");
+  await submit("Verify completion");
+  await see("Verified by");
+}
 async function main() {
   const launch = () => chromium.launch({ channel: "msedge", headless: true });
   try {
@@ -820,7 +874,7 @@ async function main() {
   }
   try {
     await login(owner, true);
-    await { people, stock, sales, access, finance, world }[group]();
+    await { people, stock, sales, access, finance, world, planning }[group]();
     assert.deepEqual(errors, []);
   } catch (e) {
     console.error(

@@ -107,6 +107,9 @@ func (s *State) operation(q Request, me, now string) error {
 			}
 			for i, w := range s.Work {
 				if w.ID == x.ID {
+					if !s.allowedStatus(x.ID, q.Name) {
+						return bad
+					}
 					s.Work[i].Status = q.Name
 					s.Work[i].Resolution = q.Item.Resolution
 					return nil

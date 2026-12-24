@@ -1,3 +1,4 @@
+import { Planning } from "./planning";
 import { World, ForeignForm, Schedule } from "./global";
 import { FrozenPDF, LocalTools } from "./local5";
 import { AccountTotals, Assignment, Corrections, Renewals } from "./review";
@@ -611,6 +612,10 @@ function App() {
             card,
             row,
           }}
+        />
+        <Planning
+          key={current}
+          {...{ s, can, form, field, send, today, money, cents, page: current }}
         />
         <World {...{ s, can, form, field, send, today, open, page: current }} />
         <LocalTools

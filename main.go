@@ -48,6 +48,7 @@ type Bill struct {
 }
 type Event struct{ When, Who, Action, Target string }
 type State struct {
+	Planning
 	Duties     []Duty
 	Plans      map[string]LeavePlan
 	Executions []Execution
@@ -229,6 +230,7 @@ func (s *State) view(me string) map[string]any {
 	s.leaveView(v, me)
 	s.rosterView(v, me)
 	s.reviewView(v, me)
+	s.planningView(v, me)
 	s.extraView(v, me)
 	s.workflowView(v, me)
 	s.businessView(v, me)

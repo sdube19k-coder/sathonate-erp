@@ -109,6 +109,8 @@ func (s *State) change(q Request, me, now string) error {
 		return s.rollPayroll(q, me, now)
 	case "roster", "offerDuty", "acceptDuty", "reviewDuty", "declineDuty", "cancelDuty":
 		return s.dutyAction(q, me, now)
+	case "calendar", "goal", "checkItem", "checkDone", "checkReview", "addContact", "suppressContact", "dependency":
+		return s.planningAction(q, me, now)
 	case "leave":
 		if !validDate(q.Start) || !validDate(q.End) || q.End < q.Start {
 			return bad

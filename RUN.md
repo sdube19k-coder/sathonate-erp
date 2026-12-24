@@ -83,3 +83,4 @@ The browser tests use a separate in-memory workspace and synthetic transactions.
 [Edition 5 operating guide](docs/edition-5.md) covers scheduled rules, leave accruals, payroll and PDF retention.
 
 [Edition 6 operating guide](docs/edition-6.md) covers time zones, recurring shifts, cover requests and international payroll.
+[Edition 7 planning guide](docs/edition-7.md) covers contacts, sales targets, calendars, task dependencies and employee checklists.
