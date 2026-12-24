@@ -1,0 +1,14 @@
+.cache/
+node_modules/
+dist/
+*.exe
+*.db*
+*.log
+backups/
+releases/
+*.damaged
+.env
+.env.*
+*.key
+*.pfx
+*.pem

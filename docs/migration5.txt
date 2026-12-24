@@ -1,0 +1,4 @@
+=== RUN   TestUpgrade4To5
+--- PASS: TestUpgrade4To5 (0.77s)
+PASS
+ok  	sathonate	1.139s
